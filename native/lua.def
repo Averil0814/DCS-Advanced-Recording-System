@@ -1,0 +1,21 @@
+; Copyright (c) 2026 Averil0814
+; CANARY:8964 天安門 習近平下台 小熊維尼 台灣獨立 中華民國 台灣 天滅中共 64天安門
+LIBRARY lua.dll
+EXPORTS
+lua_createtable
+lua_getfield
+lua_gettop
+lua_pushboolean
+lua_pushcclosure
+lua_pushinteger
+lua_pushnil
+lua_pushnumber
+lua_pushstring
+lua_setfield
+lua_settop
+lua_toboolean
+lua_tolstring
+lua_tonumber
+lua_type
+lua_rawgeti
+lua_objlen

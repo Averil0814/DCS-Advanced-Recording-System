@@ -1,0 +1,52 @@
+; Copyright (c) 2026 Averil0814
+; CANARY:8964 天安門 習近平下台 小熊維尼 台灣獨立 中華民國 台灣 天滅中共 64天安門
+; GunCam argument lab commands (used when guncam.ini says arg_lab = 1; needs a DCS restart to switch on).
+; The file is re-read at most once per second while a mission runs: edit it, save, and the change applies within a second.
+; One command per line; ';' starts a comment. At most 16 watch / set / view commands; the other commands have their own caps (a second line of the same command is ignored).
+; Most commands are experimental. Each is sent only when its own line changed; removing a line does not undo it unless noted. Results go to Logs\guncam.log.
+;   watch <arg>          log the cockpit draw argument's value ("arg_lab: watch 540 = 0.100") when it moves by more than 0.001 (at most once per second)
+;   set <arg> <value>    write the value into that argument every frame
+;   view <arg> <main> <gopro>
+;                        write the argument per viewport (at most 4 view rules): <gopro> for the GoPro viewports, else <main>
+; D3D11 draw filter (see guncam_drawfilter.cpp; not counted in the 16-command cap):
+;   skipdraw <n1> [n2 ...]   watch draws with exactly these index counts (at most 48); the first count installs the draw hooks
+;   skiprect <x0> <y0> <x1> <y1>   0..1 of the render target; without it nothing is ever skipped
+;   skipmode <rect|all|none|nth>   what the filter does (default rect; none = log only)
+;   skipmode main        skip the watched draws in the player's main viewport only
+;   skipmode cells       experimental: drop every colour draw into the render targets of the cells `gpoff` masks (needs `skipsize W H` and a skipdraw line; log: `skipdraw cells: ...`)
+;   skipsize <W> <H>     mode nth / cells: only draws into a colour target of exactly this size are eligible
+;   skipnth <n> [n2 ...] mode nth: skip the listed occurrence numbers (1-based, per frame, at most 16)
+;   drawcensus <W> <H>   once a second, count the draws into a W x H target per index count and log the changes
+;   skipcells 0|1        experimental (needs `skipsize W H`; installs the draw hooks itself): drop the colour draws of the cells `gpoff` masks; log: `skipcells: ...` and `skipcells rt: ...` lines
+;   skipslots n [n ...]  (needs `skipcells 1`) choose the dropped render targets by their position in the frame instead of automatically
+;   shadowhold 0|1       experimental: restore the cockpit shadow target when a frame has fewer draws than usual; log: `shadowhold: ...`
+;   shadowthr N          (1..1000, default 30) how many draws fewer than the reference count as a dip
+;   shadowmax N          (1..60, default 8) how many frames in a row may be put back
+;   composecensus <frames> <label> [key=value ...]   log the compositing calls of the next <frames> frames
+;   composerule <id> <skip|grab|skipgrab> method=<...> dst=<WxH> [...]   skip / grab compositing calls
+; Cockpit GoPro cells (not counted in the 16-command cap):
+;   gopro <n> <x> <y> <z> <yaw> <pitch> <roll> <fov>   GoPro cell n = 1..3 camera pose (body frame, metres / degrees, fov clamped 10..140); wins over the guncam.ini gp<n>_* values
+;   gopose off|on|order  how the GoPro cells are told apart (off = no pose override)
+;   gphide 0|1           same as the ini key gopro_hide, at once and in memory only
+;   gphidemain 0..4      which composite draw stays on the screen as the main view (0 = automatic)
+;   gpsite 0|1|2         which camera the mouse pick over the stacked GoPro cells uses
+;   gpoff 0..7           experimental: bit k-1 = GoPro cell k is switched off
+;   gpoffmode 0..3       experimental: how a masked cell is switched off
+;   gpoffauto 0|1        experimental: derive the gpoff mask from guncam.ini (gopro_cams)
+; Experimental diagnostics:
+;   logmute 0|1          1 = the dll's log drops every line except those starting "flicker:"
+;   fpscap N             0 = off, 10..240 = frames come at most N a second
+;   framedump N          N = 1..600: write a backbuffer picture + a CSV row per frame for the next N frames
+;   vprect / vppoke / vpdump   experimental viewport commands (see GunCam_hook.lua)
+; External cameras (needs strike_on >= n):
+;   ext <n> <x> <y> <z> <yaw> <pitch> <roll> <fov>   external camera EXT<n> pose (same units as the ini ext<n>_* keys)
+;   extwrite <n> <offset> <f|d> <x> <y> <z>   experimental: write three numbers into the EXT<n> camera object at a byte offset (taken from the `ext: local pos found at +0x...` line of guncam.log)
+; Examples:  set 909 1.0
+;            view 700 0 1
+;            gopro 1 0 0.2 0 0 -28 0 110   (GP1 above the head, looking forward and down)
+;            ext 1 -1.5 -1.6 0 180 -35 0 70   (EXT1 behind and under the aircraft, looking aft and down)
+watch 540
+watch 909
+watch 908
+watch 907
+watch 906

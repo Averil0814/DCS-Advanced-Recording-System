@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Averil0814 -->
+<!-- CANARY:8964 天安門 習近平下台 小熊維尼 台灣獨立 中華民國 台灣 天滅中共 64天安門 -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced Recording System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <b class="ttl">Advanced Recording System</b>
+  <span class="hnote" id="hnote"></span>
+  <span class="recmsg" id="recMsg"></span>
+  <span class="recst" id="recSt"></span>
+  <button type="button" class="btn sm" id="recBtn" disabled>Start REC</button>
+  <button type="button" class="x" id="close" aria-label="Close" title="Close">&times;</button>
+</header>
+
+<div id="body">
+  <nav id="nav" aria-label="Sources and settings pages">
+    <div id="srcList"></div>
+    <div class="navsep"></div>
+    <div class="src nav" id="nav_rec" role="button" tabindex="0"><span class="lsp"></span><span class="nm">REC</span><span class="st" id="navRecSt"></span></div>
+    <div class="src nav" id="nav_gopro" role="button" tabindex="0"><span class="lsp"></span><span class="nm">GoPro REC</span><span class="st" id="navGpSt"></span></div>
+    <div class="src nav" id="nav_adv" role="button" tabindex="0"><span class="lsp"></span><span class="nm">Advanced</span><span class="st"></span></div>
+  </nav>
+
+  <main id="main">
+    <section class="pg" id="pgSrc">
+      <div class="lcol">
+        <div class="mon" id="mon">
+          <div class="cap"><span class="capn" id="capName"></span><span class="caph" id="capHint"></span><span class="hsp"></span><span class="capnote" id="capNote"></span><button type="button" class="lnk" id="pvOn">Pause preview</button></div>
+          <div class="gpnote" id="gpNote" hidden style="visibility:hidden">No picture? Look at the matching cell on the screen.</div>
+          <div class="scr" id="scr"><img id="pvImg" alt=""><canvas id="pvCv" hidden></canvas><div class="empty" id="pvEmpty"><b id="pvE1"></b><small id="pvE2"></small></div></div>
+        </div>
+        <div class="gpmon" id="gpMon" hidden>
+          <div class="gpmaps" id="gpMaps"></div>
+          <div class="note gphint">Drag the dot to place, drag the box to turn, wheel for FOV</div>
+        </div>
+      </div>
+      <div class="side" id="side"></div>
+      <div class="extoff" id="extOff" hidden></div>
+    </section>
+    <section class="pg" id="pgRec" hidden></section>
+    <section class="pg scroll" id="pgGopro" hidden></section>
+    <section class="pg scroll" id="pgAdv" hidden></section>
+  </main>
+</div>
+
+<footer>
+  <button type="button" class="btn pri" id="save" disabled>Save</button>
+  <button type="button" class="btn" id="revert" disabled>Revert</button>
+  <span class="sum" id="sum">No changes</span>
+  <span class="hsp"></span>
+  <span class="hk" id="hk"></span>
+</footer>
+
+<div id="ddList" role="listbox" hidden></div>
+
+<script src="app.js"></script>
+</body></html>
