@@ -3,6 +3,7 @@
 An auto-recording add-on for DCS World. It currently works only on the F/A-18C. Features: HUD recording, MFDs, TGP, external cameras (like the F-100D one), and up to 3 live GoPro cameras.
 
 https://www.youtube.com/watch?v=2loBhwfTX2E
+https://www.youtube.com/shorts/zzchDn1WM2k
 
 
 ## Design trade-offs
