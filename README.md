@@ -123,6 +123,10 @@ Each aircraft has one config file in `aircraft\` (currently `F18.ini` and `F16.i
 4. Test: run `Install.cmd -Aircraft <aircraft id>`, fly a sortie, and check `Saved Games\DCS\Logs\guncam.log`.
 5. When you open a PR, attach a snippet of `guncam.log` recorded with `diag = 1`.
 
+## AI Disclosure & Disclaimer
+
+The code for this project was written with AI assistance ("vibe coding"). All of the code has been personally reviewed by the author, who is a junior software engineer, and several experienced senior players served as closed-alpha testers. Rendering and behaviour may still differ from the actual game, so feedback is welcome in our Discord server: https://discord.gg/gGY8nNKJUA
+
 Not affiliated with Eagle Dynamics. Author: Averil0814.
 
 License: MIT License, see `LICENSE`. Anyone who reuses or modifies this code must keep the original author's (Averil0814) copyright notice and the full license text.

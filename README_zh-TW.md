@@ -123,6 +123,10 @@ VR 未測試，當前只有F-18有這個功能
 4. 測試：`Install.cmd -Aircraft <機型id>`，進遊戲飛一趟，看 `Saved Games\DCS\Logs\guncam.log`。
 5. 發 PR 時附上 `diag = 1` 的 `guncam.log` 片段。
 
+## AI 使用揭露與免責聲明
+
+本專案的程式碼是在 AI 協助下寫成的(vibe coding)。所有程式碼都經過作者(一名初級軟體工程師)親自審查，並由數位資深老玩家擔任封閉 alpha 測試員。畫面與行為仍可能跟實際遊戲有出入，歡迎到我們的 Discord 伺服器回報：https://discord.gg/gGY8nNKJUA
+
 與 Eagle Dynamics 無關。作者：Averil0814。
 
 授權：MIT License，見 `LICENSE`。任何人重複使用或修改本程式碼，都必須保留原作者(Averil0814)的版權聲明與授權全文。
